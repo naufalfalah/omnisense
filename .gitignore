@@ -1,0 +1,33 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Secrets
+.env
+
+# Deployment registry: names, Telegram chat_ids, homes of Deaf residents.
+# Template: deployment.example.yaml (tracked).
+deployment.yaml
+
+# Runtime output
+logs/
+
+# Cached pretrained model (large, re-downloaded on first run)
+models/yamnet/
+
+# Raw audio: licenses vary per clip and files are large.
+# Every clip is still listed in data/sources.csv (tracked).
+data/raw/**/*.wav
+
+# Firmware settings contain Wi-Fi credentials
+firmware/settings.py
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

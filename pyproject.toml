@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "omnisense"
+version = "0.1.0"
+description = "Community danger-sound detection with vibration alerts and neighbor escalation for Deaf residents."
+readme = "CLAUDE.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "tensorflow>=2.16",
+    "tensorflow-hub>=0.16",
+    "numpy",
+    "soundfile",
+    "resampy",
+    "sounddevice",
+    "scikit-learn",
+    "joblib",
+    "paho-mqtt>=2",
+    "httpx",
+    "pyyaml",
+    "python-dotenv",
+    "setuptools<81",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/omnisense"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

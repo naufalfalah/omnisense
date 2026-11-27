@@ -1,0 +1,17 @@
+# OmniSense deployment registry: one file per RT (Rukun Tetangga).
+#
+#   cp deployment.example.yaml deployment.yaml
+#
+# deployment.yaml is gitignored: it holds personal data (names, Telegram chat_id)
+# and the list of homes with a Deaf resident, which is sensitive.
+# Every house may have any number of neighbors; every neighbor is notified on escalation.
+
+rt_id: "rt01"                  # used in every MQTT topic: omnisense/{rt}/...
+node_id: "listener-01"         # identifies this listener node in alert payloads
+
+houses:
+  - house_id: "house01"        # must match house_id in the ESP32's firmware/settings.py
+    house_name: "Rumah 01"     # appears in the Telegram message
+    neighbors:
+      - name: "Tetangga 01"
+        telegram_chat_id: null # get it with: python scripts/get_chat_id.py

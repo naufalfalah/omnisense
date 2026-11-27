@@ -1,0 +1,58 @@
+# OmniSense system configuration: identical for every deployment, tracked in git.
+# Deployment-specific data (RT, houses, neighbors, Telegram chat_id) lives in deployment.yaml.
+# Secrets (Telegram token) and MQTT host/port live in .env.
+# Values marked "PENDING" are defaults until the Fase 0 decisions in PROGRESS.md are made.
+
+mqtt:
+  keepalive_s: 30
+  qos: 1                   # all topics except status
+  topics:
+    alert: "omnisense/{rt}/alert"
+    cmd: "omnisense/{rt}/house/{house_id}/cmd"
+    ack: "omnisense/{rt}/house/{house_id}/ack"
+    state: "omnisense/{rt}/house/{house_id}/state"
+    status: "omnisense/{rt}/house/{house_id}/status"
+
+# Model classes and the Indonesian label used in user-facing messages.
+classes: ["siren", "kentongan", "background"]
+hazards:                             # every class except background
+  siren: "sirene"
+  kentongan: "kentongan"
+
+escalation:
+  ack_timeout_s: 20                  # PENDING: N seconds before the neighbor is notified
+  cooldown_s: 60                     # PENDING: ignore same-hazard alerts while an event is open
+  notify_neighbor_if_offline: true   # PENDING: skip the wait when the receiver's status is "offline"
+  log_path: "logs/escalator.jsonl"
+
+telegram:
+  timeout_s: 10
+  message_template: "⚠️ Warga Tuli di {house_name} belum menerima peringatan {hazard}. Mohon segera ketuk pintunya."
+
+audio:
+  sample_rate: 16000                 # YAMNet expects 16 kHz mono float32
+  mic_device: null                   # null = system default; list devices with: python -m sounddevice
+
+model:
+  yamnet_handle: "https://tfhub.dev/google/yamnet/1"
+  yamnet_cache_dir: "models/yamnet"
+  classifier_path: "models/classifier.joblib"
+  labels_path: "models/labels.json"
+
+train:
+  data_dir: "data/raw"
+  sources_csv: "data/sources.csv"
+  test_size: 0.25                    # fraction of sessions held out for the test split
+  random_state: 42
+  min_frame_rms: 0.0                 # PENDING: drop near-silent frames before training (0 = off)
+
+smoothing:
+  k: 3                               # PENDING: fire when >= k of the last n frames agree
+  n: 5
+  threshold: 0.6                     # PENDING: minimum class probability per frame
+
+listener:
+  realert_s: 10                      # minimum gap between two published alerts for the same hazard
+  log_path: "logs/listener.jsonl"
+
+reports_dir: "reports"
